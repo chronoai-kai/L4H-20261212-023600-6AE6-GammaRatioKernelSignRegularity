@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real parameters $c>d$, consider the kernel",
+      "id": "parameters",
+      "lean_fragment": "∀ c d : ℝ, d < c →\n    ∃ sign : ℕ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$K_{c,d}(x,y)=\\frac{\\Gamma(c+x+y)}{\\Gamma(d+x+y)}.$$",
+      "id": "gamma-ratio",
+      "lean_fragment": "Real.Gamma (c + x i + y j) / Real.Gamma (d + x i + y j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it sign regular of every order, with signature $(+,-,-)$ through order three?",
+      "id": "specified-signature",
+      "lean_fragment": "sign 1 = 1 ∧ sign 2 = -1 ∧ sign 3 = -1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, for each such pair $c,d$, is there a sequence $(\\varepsilon_m)_{m\\ge 1}$ of signs in $\\{-1,1\\}$ with $(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)=(1,-1,-1)$ such that for every positive integer $m$ and every pair of admissible lists,",
+      "id": "signs-at-all-orders",
+      "lean_fragment": "∃ sign : ℕ → ℝ,\n      sign 1 = 1 ∧ sign 2 = -1 ∧ sign 3 = -1 ∧\n      ∀ m : ℕ, 0 < m →\n        (sign m = 1 ∨ sign m = -1) ∧\n        ∀ x y : Fin m → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lists satisfy $0<x_1<\\cdots<x_m$, $0<y_1<\\cdots<y_m$",
+      "id": "ordered-lists",
+      "lean_fragment": "∀ x y : Fin m → ℝ,\n          StrictMono x →\n          StrictMono y →\n          (∀ i, 0 < x i) →\n          (∀ j, 0 < y j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $d+x_i+y_j>0$ for all $i,j$. Since $c>d$, both Gamma arguments are positive at every entry.",
+      "id": "positive-gamma-arguments",
+      "lean_fragment": "(∀ i j, 0 < d + x i + y j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\varepsilon_m\\det\\bigl[K_{c,d}(x_i,y_j)\\bigr]_{i,j=1}^{m}\\ge 0\\,?$$",
+      "id": "weak-signed-determinant",
+      "lean_fragment": "0 ≤ sign m * Matrix.det (fun i j : Fin m =>\n            Real.Gamma (c + x i + y j) / Real.Gamma (d + x i + y j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2271b8808f972fe20fc9644e561b5612c89903d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for one sign at each positive order for each fixed pair of shifts, and tests it across all admissible row and column lists. It includes the authors’ prescribed first three signs and permits zero determinants.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the all-order claim and the first three signs based on numerical experiments in the opening of Example Eleven. Their Definition Two dot One supplies the weak determinant inequality.",
+      "motivation": "The paper uses sign regularity to study when ratios preserve unimodality. This example asks how reversing the order of the shifts in a Gamma function ratio affects its ordered determinants.",
+      "statement": "For real parameters $c>d$, consider the kernel\n$$K_{c,d}(x,y)=\\frac{\\Gamma(c+x+y)}{\\Gamma(d+x+y)}.$$\nIs it sign regular of every order, with signature $(+,-,-)$ through order three?\n\nPrecisely, for each such pair $c,d$, is there a sequence $(\\varepsilon_m)_{m\\ge 1}$ of signs in $\\{-1,1\\}$ with $(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)=(1,-1,-1)$ such that for every positive integer $m$ and every pair of admissible lists,\n$$\\varepsilon_m\\det\\bigl[K_{c,d}(x_i,y_j)\\bigr]_{i,j=1}^{m}\\ge 0\\,?$$",
+      "title": "Sign Regularity of the Gamma Ratio Kernel"
+    },
+    "zh": {
+      "contribution": "形式化明确了固定每对实参数之后选取一列各阶符号，并要求相同阶数的符号同时适用于所有符合条件的行列点列。它保留原作者指定的前三阶符号，并允许行列式为零。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 与 Yi Zhang 根据数值实验在例十一开头提出全阶主张和前三阶符号。弱行列式不等式来自同一篇论文的定义二点一。",
+      "motivation": "论文用符号正则性研究函数比值何时保持单峰性。这个例子考察对调伽马函数比值的平移大小关系会怎样影响有序行列式的符号。",
+      "statement": "给定实参数 $c>d$，考虑核\n$$K_{c,d}(x,y)=\\frac{\\Gamma(c+x+y)}{\\Gamma(d+x+y)}.$$\n该核是否对每一阶都符号正则，并且前三阶的符号依次为 $(+,-,-)$？\n\n具体而言，对每一对这样的 $c,d$，是否存在取值于 $\\{-1,1\\}$ 的符号序列 $(\\varepsilon_m)_{m\\ge 1}$，使得 $(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)=(1,-1,-1)$，并且对每个正整数 $m$ 及任意两组满足条件的点列，都有\n$$\\varepsilon_m\\det\\bigl[K_{c,d}(x_i,y_j)\\bigr]_{i,j=1}^{m}\\ge 0\\,?$$",
+      "title": "伽马比值核的符号正则性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023600-6AE6-GammaRatioKernelSignRegularity",
+  "review_scope": {
+    "boundary_cases": "Equal shifts, order zero, tied points and zero Gamma arguments are outside the specified domain. Zero determinants are allowed at every positive order.",
+    "correspondence": {
+      "conclusion": "For each qualifying shift pair there is a sequence of signs indexed by positive orders. The first three signs are positive, negative and negative, and every signed determinant is nonnegative.",
+      "correspondence": "The Lean matrix has both indices in the finite ordered type of the chosen size. Each matrix entry directly uses the two real Gamma evaluations in the displayed ratio.",
+      "definitions": "Definition Two dot One and equation three on page three define sign regularity by a uniform sign at each order and nonnegative signed determinants of strictly ordered row and column lists.",
+      "hypotheses": "The shifts are real and the numerator shift is strictly larger. The admissible lists are strictly increasing positive real lists with a positive denominator Gamma argument at every entry.",
+      "reviewer": "site-review-hE470k8PAzYvfNjBjKJaMcU4JWxA6sTxGiRE8vUlr50",
+      "scope": "The scope is the two claims in the opening of Example Eleven. The later general product assertion in the same example and both modified Bessel ratio clauses of Conjecture One have their own source locations.",
+      "source_statement": "The opening of Example Eleven on page nine proposes the Gamma ratio kernel for the larger numerator shift, with sign regularity at every order and the indicated first three signs."
+    },
+    "dependencies": "The frozen file imports Mathlib for real Gamma, order on finite indices, strict monotonicity and matrix determinants. The source definition and the numerical origin are recorded in the two paper references.",
+    "domains": "Example Eleven leaves its domain implicit. The positive half-axis product of Example Nine supplies the context. On every admissible finite grid, translating both lists so that their new first points each equal half the least denominator argument absorbs the denominator shift. The resulting grid lies in the positive half-axis product with denominator shift zero and the same positive shift difference. The zero-shift case is also a specialization of the frozen target.",
+    "nonvacuity": "For every allowed shift pair and every positive order one can choose both point lists as sufficiently large positive translates of successive integers. The domain then contains the full square grid.",
+    "preparer": "site-publication-b2271b8808f972fe20fc9644e561b5612c89903d",
+    "reviewer": "site-review-hE470k8PAzYvfNjBjKJaMcU4JWxA6sTxGiRE8vUlr50",
+    "source_sha256": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db",
+    "target_digest": "45bcc7fc0f27a263174863912e1f0c1ed6795127aa706791cfd3b150363c9223"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Three, page nine, opening of Example Eleven.",
+    "path": "README.md",
+    "prior_credit": "Karp, Vishnyakova and Zhang proposed all-order sign regularity and the first three signs on the basis of numerical experiments. Their definition on page three uses weak determinant inequalities.",
+    "revision": "b2271b8808f972fe20fc9644e561b5612c89903d",
+    "sha256": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db"
+  },
+  "source_digest": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db",
+  "sources": {
+    "README.md": {
+      "sha256": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ c d : ℝ, d < c →\n    ∃ sign : ℕ → ℝ,\n      sign 1 = 1 ∧ sign 2 = -1 ∧ sign 3 = -1 ∧\n      ∀ m : ℕ, 0 < m →\n        (sign m = 1 ∨ sign m = -1) ∧\n        ∀ x y : Fin m → ℝ,\n          StrictMono x →\n          StrictMono y →\n          (∀ i, 0 < x i) →\n          (∀ j, 0 < y j) →\n          (∀ i j, 0 < d + x i + y j) →\n          0 ≤ sign m * Matrix.det (fun i j : Fin m =>\n            Real.Gamma (c + x i + y j) / Real.Gamma (d + x i + y j))\n",
+    "state": "preparing",
+    "target_digest": "45bcc7fc0f27a263174863912e1f0c1ed6795127aa706791cfd3b150363c9223"
+  },
+  "target_id": "proposition"
+}

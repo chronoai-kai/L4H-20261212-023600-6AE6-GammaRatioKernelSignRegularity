@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal shifts are excluded by the strict inequality. The sign of each individual shift is unrestricted.",
+      "clause": "parameters",
+      "conclusion": "Every ordered pair of real shifts must admit a signature satisfying the entire subsequent assertion.",
+      "definitions": "The symbols c and d denote the shifts in the numerator and denominator Gamma functions respectively.",
+      "dependencies": "The real domain and its strict order are expressed directly by the standard Mathlib real type and order.",
+      "hypotheses": "The sole direct comparison of the two shift parameters requires the denominator shift to be strictly smaller.",
+      "nonvacuity": "The real shifts one and zero give an admissible parameter pair, and positive grids can be chosen for every allowed pair.",
+      "quantifiers": "Both real shifts are universally quantified before the existential choice of signs.",
+      "scope_and_credit": "The order of the two shifts comes directly from the first sentence of Example Eleven on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity conditions keep both arguments away from zero and the Gamma poles, and the denominator value is positive.",
+      "clause": "gamma-ratio",
+      "conclusion": "Each entry of the square matrix is exactly the displayed Gamma quotient with its numerator and denominator in the source order.",
+      "definitions": "The kernel is the real Gamma value at the sum plus the numerator shift divided by the real Gamma value at the sum plus the denominator shift.",
+      "dependencies": "Mathlib supplies Real.Gamma and real division. The matrix entry is defined inline from these operations.",
+      "hypotheses": "The assumed positivity of the denominator argument and the strict comparison of shifts make both arguments positive.",
+      "nonvacuity": "Positive row and column points can be increased to meet the required argument conditions for any ordered shifts.",
+      "quantifiers": "For all grid entries the formula uses the fixed shifts and the row and column point associated with that entry.",
+      "scope_and_credit": "The displayed fraction is the definition in the opening of Example Eleven by Karp, Vishnyakova and Zhang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prescribed signs concern only orders one through three. A zero determinant is permitted under either of the two signs.",
+      "clause": "specified-signature",
+      "conclusion": "The first order determinants are nonnegative and the second and third order determinants are nonpositive under the corresponding signed inequality.",
+      "definitions": "Each sign is a real number representing positive one or negative one as in Definition Two dot One.",
+      "dependencies": "The equalities use natural indices and real sign values with ordinary conjunction and numeric notation in Lean.",
+      "hypotheses": "These equalities are imposed with the order-by-order test on the single sequence chosen after the shifts are fixed.",
+      "nonvacuity": "Strictly increasing admissible lists exist also at orders two and three, so the prescribed negative signs impose actual tests.",
+      "quantifiers": "The equalities fix the entries of the same existential sign sequence at orders one, two and three for every admissible shift pair.",
+      "scope_and_credit": "The second sentence of Example Eleven explicitly proposes the positive, negative and negative signature through order three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean sequence has an unused value at zero. Orders above three still have a sign and their signed inequalities.",
+      "clause": "signs-at-all-orders",
+      "conclusion": "Taking arbitrary positive orders gives the all-order property requested in Example Eleven, with the same chosen first three signs.",
+      "definitions": "An order sign belongs to the pair of real values positive one and negative one. All lists of that order share the same sign.",
+      "dependencies": "The natural number index and its positivity premise implement the order range of Definition Two dot One.",
+      "hypotheses": "The test ranges over every positive natural order and the same domain assumptions for every row and column list of that length.",
+      "nonvacuity": "For a fixed pair of shifts and any positive order the domain contains a sufficiently large strictly increasing grid of that size.",
+      "quantifiers": "The existential sequence depends on the shift pair. The order and both point lists are universally quantified after its choice.",
+      "scope_and_credit": "Definition Two dot One specifies the two signs and the meaning of all orders. Example Eleven applies that definition to the Gamma ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order one strict monotonicity has no pair of indices to compare. The sole point in each list must still be positive.",
+      "clause": "ordered-lists",
+      "conclusion": "All choices of ordered row and column lists in the admissible domain are covered by the determinant condition.",
+      "definitions": "Strict monotonicity on the linearly ordered finite index type expresses the strictly increasing lists used in the paper.",
+      "dependencies": "The Lean fragment uses the finite standard index type, strict monotonicity and pointwise positivity.",
+      "hypotheses": "Every point in either list is positive, agreeing with the positive half-axis setting used for Gamma kernels nearby.",
+      "nonvacuity": "For positive order, two lists of consecutive integers translated by a sufficiently large positive real number satisfy the conditions.",
+      "quantifiers": "The assertion independently quantifies over two finite real lists of length equal to the chosen order.",
+      "scope_and_credit": "Definition Two dot One prescribes ordered grids. Example Nine gives the positive half-axis product used in interpreting Example Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes zero arguments. It includes zero denominator shift whenever the positive grid makes the arguments positive.",
+      "clause": "positive-gamma-arguments",
+      "conclusion": "Translating each list so that its least entry is half the least denominator argument absorbs the denominator shift and preserves every matrix entry.",
+      "definitions": "The least denominator argument occurs at the first row point and the first column point because both lists increase.",
+      "dependencies": "Real addition and strict order express the domain condition without a separate definition of a totalized Gamma quotient.",
+      "hypotheses": "The numerator argument differs from the positive denominator argument by the positive shift difference, which gives numerator positivity.",
+      "nonvacuity": "For arbitrary ordered real shifts, sufficiently large positive points in both lists make the least denominator argument positive.",
+      "quantifiers": "The denominator argument condition applies independently to every index pair of the finite grid.",
+      "scope_and_credit": "Example Eleven gives the shift order explicitly and leaves its domain implicit. This restriction follows the positive-argument context of Example Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero signed determinants are accepted because the relation is weak. Order one is the determinant of a one by one matrix.",
+      "clause": "weak-signed-determinant",
+      "conclusion": "Zero is a lower bound for the signed determinant. At the prescribed third order this requires a nonpositive determinant.",
+      "definitions": "The matrix family with two indices from the same finite type represents the square table of source kernel values.",
+      "dependencies": "Matrix.det supplies the real determinant, and the explicit indexing agrees with the source order used for rows and columns.",
+      "hypotheses": "Strictly increasing point lists and positive Gamma arguments are the hypotheses on the grid for this inequality.",
+      "nonvacuity": "Admissible grids of every positive order exist. The determinant inequality imposes a condition on every such grid.",
+      "quantifiers": "For every positive order and all admissible ordered grids, the sign fixed at that order multiplies the determinant of the whole grid.",
+      "scope_and_credit": "The inequality is equation three in Definition Two dot One. Example Eleven asks for this weak sign regularity for the Gamma ratio.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e8ae1a0e8242967c2bc6f6a4fa0bbc0c80befeb0c683b0a25d2a3795a683e93",
+  "repository": "lean4human/L4H-20261212-023600-6AE6-GammaRatioKernelSignRegularity",
+  "reviewer_operation": "site-review-hE470k8PAzYvfNjBjKJaMcU4JWxA6sTxGiRE8vUlr50",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Example Eleven on page nine gives the Gamma quotient for the larger numerator shift, its proposed all-order sign regularity and its prescribed first three signs. The frozen statement includes both claims and expands Definition Two dot One and equation three into an explicit weak signed determinant inequality for every positive order. Example Eleven leaves the domain implicit. The positive half-axis context of Example Nine gives the domain used in the manuscript, with any positive-argument shifted grid translated to the equivalent grid with zero denominator shift. The following general Hankel product conjecture and the modified Bessel ratio conjecture in Section Four concern separately stated problems.",
+  "source_digest": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db",
+  "target_id": "proposition"
+}
