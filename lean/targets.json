@@ -24,6 +24,30 @@
           "value": "这一猜想考察伽马函数比值核的有序子式在每一阶是否具有统一的符号，并给出前三阶的候选符号。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal shifts, order zero, tied points and zero Gamma arguments are outside the specified domain. Zero determinants are allowed at every positive order.",
+        "correspondence": {
+          "conclusion": "For each qualifying shift pair there is a sequence of signs indexed by positive orders. The first three signs are positive, negative and negative, and every signed determinant is nonnegative.",
+          "correspondence": "The Lean matrix has both indices in the finite ordered type of the chosen size. Each matrix entry directly uses the two real Gamma evaluations in the displayed ratio.",
+          "definitions": "Definition Two dot One and equation three on page three define sign regularity by a uniform sign at each order and nonnegative signed determinants of strictly ordered row and column lists.",
+          "hypotheses": "The shifts are real and the numerator shift is strictly larger. The admissible lists are strictly increasing positive real lists with a positive denominator Gamma argument at every entry.",
+          "reviewer": "site-review-hE470k8PAzYvfNjBjKJaMcU4JWxA6sTxGiRE8vUlr50",
+          "scope": "The scope is the two claims in the opening of Example Eleven. The later general product assertion in the same example and both modified Bessel ratio clauses of Conjecture One have their own source locations.",
+          "source_statement": "The opening of Example Eleven on page nine proposes the Gamma ratio kernel for the larger numerator shift, with sign regularity at every order and the indicated first three signs."
+        },
+        "dependencies": "The frozen file imports Mathlib for real Gamma, order on finite indices, strict monotonicity and matrix determinants. The source definition and the numerical origin are recorded in the two paper references.",
+        "domains": "Example Eleven leaves its domain implicit. The positive half-axis product of Example Nine supplies the context. On every admissible finite grid, translating both lists so that their new first points each equal half the least denominator argument absorbs the denominator shift. The resulting grid lies in the positive half-axis product with denominator shift zero and the same positive shift difference. The zero-shift case is also a specialization of the frozen target.",
+        "evidence": {
+          "audit_sha256": "e2c2edbff1a8c0aa596c4c81776130580bd299855ff8768774c17f41a62406a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e8ae1a0e8242967c2bc6f6a4fa0bbc0c80befeb0c683b0a25d2a3795a683e93"
+        },
+        "nonvacuity": "For every allowed shift pair and every positive order one can choose both point lists as sufficiently large positive translates of successive integers. The domain then contains the full square grid.",
+        "preparer": "site-publication-b2271b8808f972fe20fc9644e561b5612c89903d",
+        "reviewer": "site-review-hE470k8PAzYvfNjBjKJaMcU4JWxA6sTxGiRE8vUlr50",
+        "source_sha256": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db",
+        "target_digest": "45bcc7fc0f27a263174863912e1f0c1ed6795127aa706791cfd3b150363c9223"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -36,7 +60,7 @@
         "revision": "b2271b8808f972fe20fc9644e561b5612c89903d",
         "sha256": "f81565b0a2bc8f7579d63d7a509bb0f12e0b897ef018d40267537e93c0f3e8db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45bcc7fc0f27a263174863912e1f0c1ed6795127aa706791cfd3b150363c9223"
     }
   }
